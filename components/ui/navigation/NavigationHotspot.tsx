@@ -2,6 +2,8 @@
 
 import { Html } from "@react-three/drei";
 import { Vector3 } from "three";
+import { motion, useReducedMotion } from "framer-motion";
+import { navigationMotion } from "./navigationMotion";
 
 interface NavigationHotspotProps {
   // Posición del hotspot.
@@ -15,6 +17,7 @@ interface NavigationHotspotProps {
 
   // Acción de navegación.
   onNavigate: () => void;
+  entranceDelay?: number;
 }
 
 export default function NavigationHotspot({
@@ -22,7 +25,10 @@ export default function NavigationHotspot({
   label,
   className,
   onNavigate,
+  entranceDelay = 0,
 }: NavigationHotspotProps) {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <Html
       position={position}
@@ -30,11 +36,22 @@ export default function NavigationHotspot({
       transform={false}
       zIndexRange={[100, 0]}
     >
-      <button
+      <motion.button
         type="button"
         aria-label={`Navigate to ${label}`}
         className={`group relative grid h-6 w-6 place-items-center border-0 bg-transparent p-0 text-white outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 ${className ?? ""}`}
         onClick={onNavigate}
+        initial={shouldReduceMotion ? false : {
+          opacity: 0,
+          scale: navigationMotion.hotspot.initialScale,
+          y: navigationMotion.hotspot.offsetY,
+        }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{
+          duration: shouldReduceMotion ? 0 : navigationMotion.hotspot.duration,
+          delay: shouldReduceMotion ? 0 : entranceDelay,
+          ease: "easeOut",
+        }}
       >
         <span
           aria-hidden="true"
@@ -48,7 +65,7 @@ export default function NavigationHotspot({
         <span className="pointer-events-none absolute left-1/2 top-full z-10 mt-1 -translate-x-1/2 translate-y-1 rounded-sm border border-blue-200/60 bg-[#07101d]/90 px-2 py-0.5 font-mono text-[8px] font-semibold uppercase tracking-[0.16em] text-white opacity-0 shadow-[0_0_11px_rgba(37,99,235,0.4)] backdrop-blur-md transition-all duration-200 group-hover:translate-y-0 group-hover:border-cyan-200 group-hover:text-cyan-100 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:border-cyan-200 group-focus-visible:text-cyan-100 group-focus-visible:opacity-100">
           {label}
         </span>
-      </button>
+      </motion.button>
     </Html>
   );
 }

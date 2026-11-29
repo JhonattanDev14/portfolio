@@ -23,6 +23,8 @@ export default function Scene() {
    */
   const [resourcesLoaded, setResourcesLoaded] =
     useState(false);
+  const [showNavigationMenu, setShowNavigationMenu] =
+    useState(false);
 
   /*
    * Referencia utilizada por el sistema de música
@@ -39,6 +41,9 @@ export default function Scene() {
     useCallback(() => {
       setResourcesLoaded(true);
     }, []);
+  const handleModelsSequenceFinish = useCallback(() => {
+    setShowNavigationMenu(true);
+  }, []);
 
   return (
     <>
@@ -58,6 +63,7 @@ export default function Scene() {
         <SceneContent
           ready={ready}
           analyserRef={analyserRef}
+          onModelsSequenceFinish={handleModelsSequenceFinish}
         />
       </Canvas>
 
@@ -93,7 +99,7 @@ export default function Scene() {
        * Por lo tanto, no pertenece al mundo 3D
        * y no se moverá cuando cambie la cámara.
        */}
-      {ready && (
+      {ready && showNavigationMenu && (
         <NavigationMenu />
       )}
     </>

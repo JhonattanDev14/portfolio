@@ -3,25 +3,32 @@
 import { navigationRoutes } from "@/components/three/data/NavigationRoutes";
 import { navigationService } from "@/components/three/NavigationService";
 import { useEffect, useState } from "react";
+import { Lightbulb } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { navigationMotion } from "./navigationMotion";
 
 export default function NavigationMenu() {
   const [menu, setMenu] = useState<string>();
   const [expanded, setExpanded] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     return navigationService.subscribe(setMenu);
   }, []);
 
   return (
-    <nav
-      aria-label="Navigation"
-      className="fixed left-5 top-1/2 z-50 -translate-y-1/2"
-      onMouseEnter={() => setExpanded(true)}
-      onMouseLeave={() => setExpanded(false)}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") setExpanded(false);
-      }}
-    >
+    <div className="fixed left-5 top-1/2 z-50 -translate-y-1/2">
+      <motion.nav
+        aria-label="Navigation"
+        initial={shouldReduceMotion ? false : { opacity: 0, x: navigationMotion.menu.offsetX }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: shouldReduceMotion ? 0 : navigationMotion.menu.duration, ease: "easeOut" }}
+        onMouseEnter={() => setExpanded(true)}
+        onMouseLeave={() => setExpanded(false)}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setExpanded(false);
+        }}
+      >
       <span
         aria-hidden="true"
         className={`pointer-events-none absolute -inset-4 z-0 rounded-2xl blur-xl transition-all duration-700 ${
@@ -84,7 +91,31 @@ export default function NavigationMenu() {
             </span>
           </button>
         ))}
+        <div className="mx-2 my-1 h-px bg-white/15" />
+        <button
+          type="button"
+          disabled
+          aria-label="Lighting control"
+          title="Lighting control"
+          className="group flex h-9 w-full cursor-default items-center gap-3 rounded-lg border border-cyan-200/20 bg-cyan-200/10 px-2 text-left text-cyan-100"
+        >
+          <Lightbulb
+            aria-hidden="true"
+            className="h-4 w-4 shrink-0 drop-shadow-[0_0_6px_rgba(103,232,249,0.8)]"
+            strokeWidth={1.7}
+          />
+          <span
+            className={`overflow-hidden whitespace-nowrap text-xs font-medium tracking-wide transition-all duration-200 ${
+              expanded
+                ? "max-w-36 translate-x-0 opacity-100"
+                : "max-w-0 -translate-x-1 opacity-0"
+            }`}
+          >
+            Lighting
+          </span>
+        </button>
       </div>
-    </nav>
+      </motion.nav>
+    </div>
   );
 }

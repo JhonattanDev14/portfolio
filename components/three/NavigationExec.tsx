@@ -38,6 +38,7 @@ export function executeNavigation({
 
   // Actualizamos el menú.
   cameraTarget.menu = point?.menu;
+  cameraTarget.pointId = to;
 
   // Establecemos la cámara.
   cameraTarget.current = camera;

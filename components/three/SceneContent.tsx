@@ -1,26 +1,40 @@
-import { ScrollControls, PerspectiveCamera } from "@react-three/drei";
+import { PerspectiveCamera } from "@react-three/drei";
 import {
   Lights,
   Model3D,
   CameraController,
 } from ".";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { sceneModels } from "./data/Models";
 import AnimatedModel from "./AnimatedModel";
 import { Group } from "three";
 import Navigation from "./Navigation";
 import { applyShadowEffects } from "./ShadowEffects";
+import { useModelSequence } from "./useModelSequence";
+import SectionContentManager from "./SectionContentManager";
 
 export default function SceneContent({
   ready,
   analyserRef,
+  onModelsSequenceFinish,
 }: {
   ready: boolean;
   analyserRef: React.RefObject<AnalyserNode | null>;
+  onModelsSequenceFinish: () => void;
 }) {
 
   const [showObjects, setShowObjects] = useState(false);
   const [audioWaveScene, setAudioWaveScene] = useState<Group | null>(null);
+  const { markModelComplete, isComplete } = useModelSequence(
+    sceneModels.map((model) => model.id),
+  );
+  const sequenceComplete = showObjects && isComplete;
+
+  useEffect(() => {
+    if (!sequenceComplete) return;
+
+    onModelsSequenceFinish();
+  }, [sequenceComplete, onModelsSequenceFinish]);
 
   return (
     <>
@@ -46,6 +60,7 @@ export default function SceneContent({
         <Lights />
 
         <Suspense fallback={null}>
+          <SectionContentManager />
           <Model3D
             path="/models/Escene.glb"
             onSceneLoad={applyShadowEffects}
@@ -54,14 +69,15 @@ export default function SceneContent({
             path="/models/AudioWaves.glb"
             onSceneLoad={setAudioWaveScene}
           />
-          <Navigation />
+          {sequenceComplete && <Navigation />}
         </Suspense>
 
         {showObjects &&
           sceneModels.map((model) => (
             <AnimatedModel
-              key={model.path}
+              key={model.id}
               {...model}
+              onComplete={() => markModelComplete(model.id)}
             />
           ))}
       

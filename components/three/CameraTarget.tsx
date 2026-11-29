@@ -32,4 +32,5 @@ export const cameraTarget = {
   current: null as CameraTarget | null,
   transition: null as CameraTransition | null,
   menu: undefined as string | undefined,
+  pointId: undefined as string | undefined,
 };

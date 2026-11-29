@@ -6,6 +6,7 @@ import { Object3D, Vector3 } from "three";
 
 import { navigationPoints } from "./data/Navigation";
 import NavigationHotspot from "../ui/navigation/NavigationHotspot";
+import { getHotspotEntranceDelay } from "../ui/navigation/navigationMotion";
 import { NavigationController } from "./NavigationController";
 import { NavigationHistory } from "./NavigationHistory";
 import { navigationService } from "./NavigationService";
@@ -100,7 +101,7 @@ export default function Navigation() {
     <>
       <primitive object={scene} />
 
-      {hotspots.map((item) => {
+      {hotspots.map((item, index) => {
         if (!item) return null;
 
         return (
@@ -109,6 +110,7 @@ export default function Navigation() {
             position={item.position}
             label={item.point.label ?? ""}
             className={item.point.className}
+            entranceDelay={getHotspotEntranceDelay(index)}
             onNavigate={() => {
               navigationService.navigateTo(
                 item.point.id

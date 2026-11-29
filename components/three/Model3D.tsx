@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { Group, PerspectiveCamera, LoopOnce } from "three";
+import type { AnimationAction } from "three";
 import { useGLTF, useAnimations } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { cameraTarget } from "./CameraTarget";
@@ -22,6 +23,7 @@ interface Model3DProps {
 
     onLoad?: () => void;
     onSceneLoad?: (scene: Group) => void;
+    onPresentationComplete?: () => void;
 }
 
 
@@ -31,6 +33,7 @@ function LoadedModel({
     onCameraLoad,
     onLoad,
     onSceneLoad,
+    onPresentationComplete,
     animationSpeed = 1,
 }: { 
     path: string; 
@@ -38,11 +41,18 @@ function LoadedModel({
     onCameraLoad: (camera: PerspectiveCamera | null, scene: any) => void;
     onLoad?: () => void;
     onSceneLoad?: (scene : Group) => void
+    onPresentationComplete?: () => void;
     animationSpeed?: number;
 }) {
 
     const { scene, animations } = useGLTF(path);
-    const { actions } = useAnimations(animations, group);
+    const { actions, mixer } = useAnimations(animations, group);
+    const completionCallback = useRef(onPresentationComplete);
+    const hasCompleted = useRef(false);
+
+    useEffect(() => {
+        completionCallback.current = onPresentationComplete;
+    }, [onPresentationComplete]);
 
     const clonedScene = useMemo(() => scene.clone(), [scene]);
 
@@ -71,15 +81,32 @@ function LoadedModel({
     }, [clonedScene, onCameraLoad]);
 
 
-    // Animaciones del modelo
+    // Completar al terminar todas las acciones (o al montar si no hay animaciones).
     useEffect(() => {
+        const playableActions = Object.values(actions).filter(
+            (action): action is AnimationAction => action !== null && action !== undefined,
+        );
 
-        if (!animations.length) return;
+        const completeOnce = () => {
+            if (hasCompleted.current) return;
+            hasCompleted.current = true;
+            completionCallback.current?.();
+        };
 
+        if (playableActions.length === 0) {
+            completeOnce();
+            return;
+        }
 
-        Object.values(actions).forEach((action) => {
-            if (!action) return;
+        const pendingActions = new Set(playableActions);
+        const handleFinished = (event: { action: AnimationAction }) => {
+            pendingActions.delete(event.action);
+            if (pendingActions.size === 0) completeOnce();
+        };
 
+        mixer.addEventListener("finished", handleFinished);
+
+        playableActions.forEach((action) => {
             action.reset();
             action.timeScale = animationSpeed;
             action.setLoop(LoopOnce, 1);
@@ -87,15 +114,11 @@ function LoadedModel({
             action.fadeIn(0.4).play();
         });
 
-
         return () => {
-            Object.values(actions).forEach((action) => {
-                action?.stop();
-            });
+            mixer.removeEventListener("finished", handleFinished);
+            playableActions.forEach((action) => action.stop());
         };
-
-
-    }, [actions, animations]);
+    }, [actions, animations, animationSpeed, mixer]);
 
 
     return (
@@ -114,7 +137,8 @@ export default function Model3D({
     rotationSpeed = 0.5,
     animationSpeed = 1,
     onLoad,
-    onSceneLoad
+    onSceneLoad,
+    onPresentationComplete,
 
 }: Model3DProps) {
 
@@ -164,6 +188,7 @@ export default function Model3D({
                     onCameraLoad={handleCameraLoad}
                     onLoad={onLoad}
                     onSceneLoad={onSceneLoad}
+                    onPresentationComplete={onPresentationComplete}
                     animationSpeed={animationSpeed}
                 />
 

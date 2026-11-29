@@ -160,6 +160,10 @@ export default function CameraController({
          * terminó completamente la transición.
          */
         onComplete: () => {
+          navigationService.setActiveSection(
+            isMainCamera ? undefined : cameraTarget.pointId
+          );
+
           /*
            * Avisamos al HTML qué menú corresponde
            * al punto actual.

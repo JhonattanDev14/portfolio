@@ -6,12 +6,17 @@ import type { SceneModel } from "./data/Models";
 import { applyShadowEffects } from "./ShadowEffects";
 import type { Group } from "three";
 
+type AnimatedModelProps = SceneModel & {
+    onComplete?: () => void;
+};
+
 export default function AnimatedModel({
     path,
     delay = 0,
     animationSpeed = 1,
     shadows = false,
-}: SceneModel) {
+    onComplete,
+}: AnimatedModelProps) {
 
     const [visible, setVisible] = useState(delay === 0);
 
@@ -40,6 +45,7 @@ export default function AnimatedModel({
             path={path}
             animationSpeed={animationSpeed}
             onSceneLoad={handleSceneLoad}
+            onPresentationComplete={onComplete}
         />
     );
 }

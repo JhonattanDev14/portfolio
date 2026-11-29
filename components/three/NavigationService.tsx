@@ -6,6 +6,8 @@ class NavigationService {
   private history: NavigationHistory | null = null;
   private menu: string | undefined;
   private listeners = new Set<(menu?: string) => void>();
+  private activeSection: string | undefined;
+  private sectionListeners = new Set<(sectionId?: string) => void>();
 
   initialize(
     controller: NavigationController,
@@ -79,6 +81,23 @@ class NavigationService {
 
     this.listeners.forEach((listener) => {
       listener(menu);
+    });
+  }
+
+  subscribeToSection(listener: (sectionId?: string) => void) {
+    this.sectionListeners.add(listener);
+    listener(this.activeSection);
+
+    return () => {
+      this.sectionListeners.delete(listener);
+    };
+  }
+
+  setActiveSection(sectionId?: string) {
+    this.activeSection = sectionId;
+
+    this.sectionListeners.forEach((listener) => {
+      listener(sectionId);
     });
   }
 }
