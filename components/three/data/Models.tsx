@@ -4,6 +4,7 @@ export type SceneModel = {
     delay?: number;
     animationSpeed?: number;
     shadows?: boolean;
+    interactionTargets?: string[];
 };
 
 export const sceneModels: SceneModel[] = [

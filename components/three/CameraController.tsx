@@ -74,6 +74,7 @@ export default function CameraController({
        * otra transición en los siguientes frames.
        */
       previousTarget.current = target;
+      navigationService.setActiveSection(undefined);
 
       // Ocultar el menú inmediatamente al volver a la cámara principal.
       if (isMainCamera) {
