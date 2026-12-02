@@ -2,10 +2,12 @@
 
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { Group, PerspectiveCamera, LoopOnce } from "three";
-import type { AnimationAction } from "three";
+import type { AnimationAction, AnimationMixer } from "three";
 import { useGLTF, useAnimations } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { cameraTarget } from "./CameraTarget";
+
+export type ModelAnimationActions = Record<string, AnimationAction | null>;
 
 interface Model3DProps {
     path: string;
@@ -24,6 +26,11 @@ interface Model3DProps {
     onLoad?: () => void;
     onSceneLoad?: (scene: Group) => void;
     onPresentationComplete?: () => void;
+    onAnimationResourcesReady?: (
+        actions: ModelAnimationActions | null,
+        mixer: AnimationMixer | null,
+        scene: Group | null,
+    ) => void;
 }
 
 
@@ -34,6 +41,7 @@ function LoadedModel({
     onLoad,
     onSceneLoad,
     onPresentationComplete,
+    onAnimationResourcesReady,
     animationSpeed = 1,
 }: { 
     path: string; 
@@ -42,6 +50,11 @@ function LoadedModel({
     onLoad?: () => void;
     onSceneLoad?: (scene : Group) => void
     onPresentationComplete?: () => void;
+    onAnimationResourcesReady?: (
+        actions: ModelAnimationActions | null,
+        mixer: AnimationMixer | null,
+        scene: Group | null,
+    ) => void;
     animationSpeed?: number;
 }) {
 
@@ -81,11 +94,15 @@ function LoadedModel({
     }, [clonedScene, onCameraLoad]);
 
 
-    // Completar al terminar todas las acciones (o al montar si no hay animaciones).
+    // Prefer the dedicated presentation clip; otherwise preserve the all-clips fallback.
     useEffect(() => {
-        const playableActions = Object.values(actions).filter(
+        const allActions = Object.values(actions).filter(
             (action): action is AnimationAction => action !== null && action !== undefined,
         );
+        const presentationAction = actions.presentation;
+        const playableActions = presentationAction
+            ? [presentationAction]
+            : allActions;
 
         const completeOnce = () => {
             if (hasCompleted.current) return;
@@ -120,6 +137,11 @@ function LoadedModel({
         };
     }, [actions, animations, animationSpeed, mixer]);
 
+    useEffect(() => {
+        onAnimationResourcesReady?.(actions, mixer, clonedScene);
+        return () => onAnimationResourcesReady?.(null, null, null);
+    }, [actions, clonedScene, mixer, onAnimationResourcesReady]);
+
 
     return (
         <primitive object={clonedScene} />
@@ -139,6 +161,7 @@ export default function Model3D({
     onLoad,
     onSceneLoad,
     onPresentationComplete,
+    onAnimationResourcesReady,
 
 }: Model3DProps) {
 
@@ -189,6 +212,7 @@ export default function Model3D({
                     onLoad={onLoad}
                     onSceneLoad={onSceneLoad}
                     onPresentationComplete={onPresentationComplete}
+                    onAnimationResourcesReady={onAnimationResourcesReady}
                     animationSpeed={animationSpeed}
                 />
 

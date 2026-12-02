@@ -12,15 +12,20 @@ import Navigation from "./Navigation";
 import { applyShadowEffects } from "./ShadowEffects";
 import { useModelSequence } from "./useModelSequence";
 import SectionContentManager from "./SectionContentManager";
+import type { SkillInfo } from "./data/SkillInfo";
 
 export default function SceneContent({
   ready,
   analyserRef,
   onModelsSequenceFinish,
+  onSkillSelectionChange,
+  onRegisterCloseSelection,
 }: {
   ready: boolean;
   analyserRef: React.RefObject<AnalyserNode | null>;
   onModelsSequenceFinish: () => void;
+  onSkillSelectionChange: (skill: SkillInfo | null) => void;
+  onRegisterCloseSelection: (handler: (() => void) | null) => void;
 }) {
 
   const [showObjects, setShowObjects] = useState(false);
@@ -60,7 +65,10 @@ export default function SceneContent({
         <Lights />
 
         <Suspense fallback={null}>
-          <SectionContentManager />
+          <SectionContentManager
+            onSkillSelectionChange={onSkillSelectionChange}
+            onRegisterCloseSelection={onRegisterCloseSelection}
+          />
           <Model3D
             path="/models/Escene.glb"
             onSceneLoad={applyShadowEffects}
