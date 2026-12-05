@@ -2,6 +2,7 @@ import { LoopOnce } from "three";
 import type { AnimationAction, AnimationMixer, Group, Object3D, Quaternion, Vector3 } from "three";
 
 const SELECT_ANIMATION_SPEED = 1.5;
+const CONTENT_REVEAL_PROGRESS = 0.8;
 
 type ObjectPose = {
   object: Object3D & { morphTargetInfluences?: number[] };
@@ -13,15 +14,19 @@ type ObjectPose = {
 
 /** Plays interaction clips without coupling click handling to the GLB loader. */
 export default class SelectAnimationController {
+  private contentRevealTimeout: ReturnType<typeof setTimeout> | null = null;
+
   constructor(
     private readonly actions: Record<string, AnimationAction | null>,
     private readonly mixer: AnimationMixer,
     private readonly root: Group,
   ) {}
 
-  play(animationName: string): boolean {
+  play(animationName: string, onNearlyFinished?: () => void): boolean {
     const action = this.actions[animationName];
     if (!action) return false;
+
+    if (this.contentRevealTimeout) clearTimeout(this.contentRevealTimeout);
 
     const visiblePose: ObjectPose[] = [];
     this.root.traverse((object) => {
@@ -55,12 +60,25 @@ export default class SelectAnimationController {
     action.setLoop(LoopOnce, 1);
     action.clampWhenFinished = true;
     action.play();
+
+    const playbackDuration = action.getClip().duration / SELECT_ANIMATION_SPEED;
+    const revealDelay = playbackDuration * CONTENT_REVEAL_PROGRESS;
+    this.contentRevealTimeout = setTimeout(() => {
+      this.contentRevealTimeout = null;
+      onNearlyFinished?.();
+    }, revealDelay * 1000);
+
     return true;
   }
 
   reverse(animationName: string, onFinished?: () => void): boolean {
     const action = this.actions[animationName];
     if (!action) return false;
+
+    if (this.contentRevealTimeout) {
+      clearTimeout(this.contentRevealTimeout);
+      this.contentRevealTimeout = null;
+    }
 
     const handleFinished = (event: { action: AnimationAction }) => {
       if (event.action !== action) return;

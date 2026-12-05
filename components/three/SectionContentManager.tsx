@@ -5,20 +5,12 @@ import AnimatedModel from "./AnimatedModel";
 import InteractiveModel from "./InteractiveModel";
 import { navigationService } from "./NavigationService";
 import { sectionContent } from "./data/SectionContent";
-import { skillInfoById } from "./data/SkillInfo";
-import type { SkillInfo } from "./data/SkillInfo";
 import SelectAnimationController from "./SelectAnimationController";
 import type { ModelAnimationActions } from "./Model3D";
 import type { AnimationMixer, Group } from "three";
 
-/** Shows the configured animated models for the section reached by the camera. */
-export default function SectionContentManager({
-  onSkillSelectionChange,
-  onRegisterCloseSelection,
-}: {
-  onSkillSelectionChange: (skill: SkillInfo | null) => void;
-  onRegisterCloseSelection: (handler: (() => void) | null) => void;
-}) {
+/** Shows configured models for visited sections and coordinates their interactions. */
+export default function SectionContentManager() {
   const [visitedSections, setVisitedSections] = useState<string[]>([]);
   const [activeSection, setActiveSection] = useState<string | undefined>();
   const [hasActiveSelection, setHasActiveSelection] = useState(false);
@@ -54,32 +46,26 @@ export default function SectionContentManager({
       .replace(/[^a-z0-9]/gi, "")
       .toLowerCase();
     const animationName = `${objectId}_select`;
-    const skill = skillInfoById[objectId];
-
-    if (!skill) {
-      window.alert(`Aquí es: ${objectName}`);
-      return;
-    }
-
     const controller = Array.from(animationControllers.current.values()).find(
-      (candidate) => candidate.play(animationName),
+      (candidate) => candidate.play(animationName, () => {
+        navigationService.selectContent(objectId);
+      }),
     );
 
     if (!controller) {
-      window.alert(`Aquí es: ${objectName}`);
+      window.alert(`No se encontró la animación ${animationName}.`);
       return;
     }
 
     activeSelection.current = { controller, animationName };
     setHasActiveSelection(true);
-    onSkillSelectionChange(skill);
-  }, [hasActiveSelection, isClosingSelection, onSkillSelectionChange]);
+  }, [hasActiveSelection, isClosingSelection]);
 
-  const handleCloseSkill = useCallback(() => {
+  const handleCloseSelection = useCallback(() => {
     const selection = activeSelection.current;
     activeSelection.current = null;
     setHasActiveSelection(false);
-    onSkillSelectionChange(null);
+    navigationService.clearSelectedContent();
 
     if (!selection) {
       setIsClosingSelection(false);
@@ -91,24 +77,20 @@ export default function SectionContentManager({
       setIsClosingSelection(false);
     });
 
-    if (!reversed) {
-      setIsClosingSelection(false);
-    }
-  }, [onSkillSelectionChange]);
+    if (!reversed) setIsClosingSelection(false);
+  }, []);
 
   useEffect(() => {
-    onRegisterCloseSelection(handleCloseSkill);
-    return () => onRegisterCloseSelection(null);
-  }, [handleCloseSkill, onRegisterCloseSelection]);
+    navigationService.registerSelectionCloseHandler(handleCloseSelection);
+    return () => navigationService.registerSelectionCloseHandler(null);
+  }, [handleCloseSelection]);
 
   useEffect(() => {
     return navigationService.subscribeToSection((sectionId) => {
       setActiveSection(sectionId);
       if (sectionId) {
         setVisitedSections((visited) =>
-          visited.includes(sectionId)
-            ? visited
-            : [...visited, sectionId]
+          visited.includes(sectionId) ? visited : [...visited, sectionId],
         );
       }
     });

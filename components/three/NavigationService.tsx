@@ -8,6 +8,9 @@ class NavigationService {
   private listeners = new Set<(menu?: string) => void>();
   private activeSection: string | undefined;
   private sectionListeners = new Set<(sectionId?: string) => void>();
+  private selectedContentId: string | undefined;
+  private selectionListeners = new Set<(contentId?: string) => void>();
+  private closeSelectionHandler: (() => void) | null = null;
 
   initialize(
     controller: NavigationController,
@@ -70,6 +73,7 @@ class NavigationService {
 
   subscribe(listener: (menu?: string) => void) {
     this.listeners.add(listener);
+    listener(this.menu);
 
     return () => {
       this.listeners.delete(listener);
@@ -91,6 +95,33 @@ class NavigationService {
     return () => {
       this.sectionListeners.delete(listener);
     };
+  }
+
+  subscribeToSelection(listener: (contentId?: string) => void) {
+    this.selectionListeners.add(listener);
+    listener(this.selectedContentId);
+
+    return () => {
+      this.selectionListeners.delete(listener);
+    };
+  }
+
+  selectContent(contentId: string) {
+    this.selectedContentId = contentId;
+    this.selectionListeners.forEach((listener) => listener(contentId));
+  }
+
+  clearSelectedContent() {
+    this.selectedContentId = undefined;
+    this.selectionListeners.forEach((listener) => listener(undefined));
+  }
+
+  registerSelectionCloseHandler(handler: (() => void) | null) {
+    this.closeSelectionHandler = handler;
+  }
+
+  requestSelectionClose() {
+    this.closeSelectionHandler?.();
   }
 
   setActiveSection(sectionId?: string) {

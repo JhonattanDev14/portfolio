@@ -10,8 +10,6 @@ import Resources from "./Resources";
 import MusicPlayer from "@/components/ui/musicPlayer/musicPlayer";
 import MusicBackground from "@/components/ui/musicBackground/musicBackground";
 import NavigationMenu from "@/components/ui/navigation/NavigationMenu";
-import SkillInfoPanel from "@/components/ui/skillInfo/SkillInfoPanel";
-import type { SkillInfo } from "./data/SkillInfo";
 
 export default function Scene() {
   /*
@@ -27,8 +25,6 @@ export default function Scene() {
     useState(false);
   const [showNavigationMenu, setShowNavigationMenu] =
     useState(false);
-  const [selectedSkill, setSelectedSkill] = useState<SkillInfo | null>(null);
-  const closeSkillSelectionRef = useRef<(() => void) | null>(null);
 
   /*
    * Referencia utilizada por el sistema de música
@@ -47,12 +43,6 @@ export default function Scene() {
     }, []);
   const handleModelsSequenceFinish = useCallback(() => {
     setShowNavigationMenu(true);
-  }, []);
-  const handleRegisterCloseSelection = useCallback((handler: (() => void) | null) => {
-    closeSkillSelectionRef.current = handler;
-  }, []);
-  const handleCloseSkillPanel = useCallback(() => {
-    closeSkillSelectionRef.current?.();
   }, []);
 
   return (
@@ -74,8 +64,6 @@ export default function Scene() {
           ready={ready}
           analyserRef={analyserRef}
           onModelsSequenceFinish={handleModelsSequenceFinish}
-          onSkillSelectionChange={setSelectedSkill}
-          onRegisterCloseSelection={handleRegisterCloseSelection}
         />
       </Canvas>
 
@@ -113,12 +101,6 @@ export default function Scene() {
        */}
       {ready && showNavigationMenu && (
         <NavigationMenu />
-      )}
-      {ready && selectedSkill && (
-        <SkillInfoPanel
-          skill={selectedSkill}
-          onClose={handleCloseSkillPanel}
-        />
       )}
     </>
   );
