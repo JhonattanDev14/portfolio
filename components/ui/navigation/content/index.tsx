@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import NextContent from "./skills/next";
+import ReactContent from "./skills/react";
 import PhpContent from "./skills/php";
 import LaravelContent from "./skills/laravel";
 import ThreeContent from "./skills/three";
@@ -14,6 +15,7 @@ export type NavigationContentProps = { onClose: () => void };
 
 const contentById: Record<string, ComponentType<NavigationContentProps>> = {
   next: NextContent,
+  react: ReactContent,
   php: PhpContent,
   laravel: LaravelContent,
   three: ThreeContent,
