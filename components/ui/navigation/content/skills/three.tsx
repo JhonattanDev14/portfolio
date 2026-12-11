@@ -5,23 +5,23 @@ export default function ThreeContent({ onClose }: { onClose: () => void }) {
   const projects = [
     {
       number: "01",
-      title: "Interactive 3D Portfolio",
+      title: "Renderizado de escenas 3D",
       description:
-        "Desarrollo de una experiencia web tridimensional donde diseñé e integré una habitación interactiva con escritorio, elementos decorativos y una presentación visual de mis habilidades.",
+        "Creación de escenas en navegador con geometrías, materiales, luces y cámaras utilizando Three.js.",
       technologies: ["Three.js", "React Three Fiber", "Next.js"],
     },
     {
       number: "02",
-      title: "3D Modeling & Integration",
+      title: "Carga de modelos 3D",
       description:
-        "Creación de escenarios y objetos en Blender, preparación de modelos y exportación en formato GLB para integrarlos en escenas interactivas del navegador.",
+        "Integración de modelos GLB en escenas y configuración de sus materiales y transformaciones.",
       technologies: ["Blender", "GLB", "3D Modeling"],
     },
     {
       number: "03",
-      title: "Interactive Objects & Animations",
+      title: "Interacción y animación",
       description:
-        "Implementación de interacciones con objetos 3D, navegación mediante cámara y animaciones creadas en Blender para enriquecer la experiencia.",
+        "Gestión de interacción con objetos, control de cámara y reproducción de animaciones dentro de una escena.",
       technologies: ["Three.js", "React Three Fiber", "Blender"],
     },
   ];
@@ -40,15 +40,13 @@ export default function ThreeContent({ onClose }: { onClose: () => void }) {
         <div className="mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-300 shadow-[0_0_15px_rgba(236,72,153,0.5)]" />
 
         <p className="mt-8 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
-          Utilizo Three.js para crear experiencias tridimensionales
-          interactivas en el navegador, integrando modelos, cámaras,
-          iluminación y animaciones dentro de aplicaciones web.
-        </p>
+        Utilizo Three.js para renderizar escenas 3D en el navegador. Trabajo con geometrías, materiales, iluminación, cámaras, modelos GLB, animaciones e interacción con objetos.
+      </p>
       </div>
 
       <div className="border-t border-white/10 pt-6">
         <h3 className="mb-5 font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-200/70">
-          Proyectos y experiencia
+          Capacidades técnicas
         </h3>
 
         <div className="space-y-6">
@@ -58,7 +56,7 @@ export default function ThreeContent({ onClose }: { onClose: () => void }) {
               className="border-l border-fuchsia-400/40 pl-4"
             >
               <span className="font-mono text-[10px] text-fuchsia-300">
-                PROJECT / {project.number}
+                ÁREA / {project.number}
               </span>
 
               <h4 className="mt-2 text-lg font-bold text-white">

@@ -4,9 +4,9 @@ import SkillContent from "../SkillContent";
 const projects = [
   {
     number: "01",
-    title: "Portfolio Development",
+    title: "Gesti?n de cambios",
     description:
-      "Gestión del desarrollo de mi portfolio personal, manteniendo un historial de cambios y organizando la evolución de sus funcionalidades, componentes e integración de tecnologías 3D.",
+      "Organización del código en repositorios y seguimiento de cambios mediante el historial de Git.",
     technologies: [
       "Git",
       "GitHub",
@@ -16,9 +16,9 @@ const projects = [
   },
   {
     number: "02",
-    title: "Rifast — Project Management",
+    title: "Commits e historial",
     description:
-      "Trabajo con el código fuente de una aplicación móvil desarrollada con Expo y React Native, manteniendo organizado su desarrollo y los cambios realizados durante su construcción.",
+      "Registro de cambios en commits y consulta del historial para seguir la evolución del código.",
     technologies: [
       "Git",
       "GitHub",
@@ -28,9 +28,9 @@ const projects = [
   },
   {
     number: "03",
-    title: "Development & Version Control",
+    title: "Colaboración en GitHub",
     description:
-      "Uso de control de versiones para registrar modificaciones, mantener un historial del código y gestionar la evolución de proyectos durante las distintas etapas de desarrollo.",
+      "Gestión de repositorios remotos y registro de cambios mediante commits.",
     technologies: [
       "Git",
       "Commits",
@@ -66,21 +66,17 @@ export default function GitHubContent({
       </div>
 
       <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
-        Utilizo Git y GitHub para gestionar el código fuente de mis
-        proyectos, mantener un historial de modificaciones y organizar
-        el desarrollo de nuevas funcionalidades. Me permiten trabajar
-        de forma estructurada y mantener un seguimiento de la evolución
-        de cada proyecto.
+        Utilizo Git para registrar cambios y mantener el historial del código, y GitHub para alojar y gestionar repositorios. Trabajo con commits para registrar cambios y consultar el historial del código.
       </p>
 
       <div className="mt-9 border-t border-white/10 pt-7">
         <div className="mb-6 flex items-center justify-between gap-3">
           <h3 className="font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-200/70">
-            Development projects
+            Prácticas de control de versiones
           </h3>
 
           <span className="font-mono text-[10px] text-fuchsia-300/70">
-            {String(projects.length).padStart(2, "0")} PROJECTS
+            {String(projects.length).padStart(2, "0")} ÁREAS
           </span>
         </div>
 

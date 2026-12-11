@@ -29,3 +29,11 @@ export const sectionContent: Record<string, SceneModel[]> = {
   ],
   aboutMe: [],
 };
+
+export type SectionInteraction = "monitorPower";
+
+export const sectionInteractions: Record<string, SectionInteraction[]> = {
+  projects: ["monitorPower"],
+  skills: [],
+  aboutMe: [],
+};

@@ -4,30 +4,30 @@ import SkillContent from "../SkillContent";
 const projects = [
   {
     number: "01",
-    title: "Interactive 3D Portfolio Scene",
+    title: "Modelado y composición de escenas",
     description:
-      "Diseño y desarrollo de una escena 3D de escritorio y habitación. Trabajé en el modelado, iluminación, cámaras y animaciones, integrándola en una experiencia web interactiva.",
+      "Práctica de modelado de objetos y organización de escenas, con atención a escala, composición y preparación de recursos 3D.",
     technologies: ["Blender", "Three.js", "React Three Fiber", "GLB"],
   },
   {
     number: "02",
-    title: "Tech Collectibles",
+    title: "Modelado y preparación de recursos",
     description:
-      "Transformación de logotipos tecnológicos en estatuillas 3D. Convertí gráficos SVG en geometría, trabajé sus materiales y preparé los modelos para incorporarlos a la escena del portfolio.",
+      "Conversión y preparación de recursos gráficos para su uso como geometría 3D, incluyendo materiales y exportación en formatos compatibles.",
     technologies: ["Inkscape", "SVG", "Blender", "GLB"],
   },
   {
     number: "03",
-    title: "Procedural Particle Typography",
+    title: "Sistemas de partículas",
     description:
-      "Experimentación con sistemas de partículas para generar composiciones tipográficas y construir nombres mediante elementos distribuidos en el espacio 3D.",
+      "Configuración de partículas para distribuir elementos en el espacio y crear composiciones tipográficas tridimensionales.",
     technologies: ["Blender", "Particle System", "3D Typography"],
   },
   {
     number: "04",
-    title: "Neon Sign Design",
+    title: "Materiales e iluminación",
     description:
-      "Creación de un letrero personalizado con efecto neón. Trabajé con materiales emisivos, luces y composición para conseguir una iluminación ambiental y un acabado luminoso.",
+      "Uso de materiales emisivos y fuentes de luz para controlar color, intensidad e iluminación ambiental en una escena.",
     technologies: ["Blender", "Emission", "Area Lights", "Point Lights", "Cycles"],
   },
 ];
@@ -58,21 +58,17 @@ export default function BlenderContent({
       </div>
 
       <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
-        Utilizo Blender para crear experiencias y recursos visuales
-        tridimensionales. Mi trabajo abarca desde el modelado y la
-        composición de escenas hasta la creación de materiales,
-        iluminación y animaciones, buscando integrar el 3D
-        en experiencias digitales interactivas.
+        Utilizo Blender para modelar objetos y construir escenas 3D. Trabajo con materiales, iluminación, cámaras y animación, además de preparar recursos para su integración en entornos digitales.
       </p>
 
       <div className="mt-9 border-t border-white/10 pt-7">
         <div className="mb-6 flex items-center justify-between gap-3">
           <h3 className="font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-200/70">
-            Selected projects
+            Áreas de trabajo
           </h3>
 
           <span className="font-mono text-[10px] text-fuchsia-300/70">
-            {String(projects.length).padStart(2, "0")} PROJECTS
+            {String(projects.length).padStart(2, "0")} ÁREAS
           </span>
         </div>
 

@@ -4,9 +4,9 @@ import SkillContent from "../SkillContent";
 const projects = [
   {
     number: "01",
-    title: "TuPlan — Tourism & Commerce Platform",
+    title: "Estructura de aplicaciones backend",
     description:
-      "Desarrollo backend de una plataforma orientada al turismo y comercio, diseñada para reunir servicios y actividades en un mismo entorno digital. Trabajé en la estructura de la aplicación y la organización de sus funcionalidades.",
+      "Organización de funcionalidades y lógica de negocio en una aplicación Laravel siguiendo una arquitectura MVC.",
     technologies: [
       "Laravel",
       "PHP",
@@ -16,9 +16,9 @@ const projects = [
   },
   {
     number: "02",
-    title: "Database Architecture",
+    title: "Rutas y acceso a datos",
     description:
-      "Diseño y estructuración de una base de datos de más de 50 tablas para organizar la información y las relaciones entre los diferentes módulos de la plataforma.",
+      "Organización de rutas y acceso a datos mediante Eloquent ORM.",
     technologies: [
       "Laravel",
       "SQL",
@@ -28,9 +28,9 @@ const projects = [
   },
   {
     number: "03",
-    title: "Social Authentication",
+    title: "Autenticación de usuarios",
     description:
-      "Integración de mecanismos de autenticación mediante proveedores externos, incorporando acceso con cuentas de Google y Facebook.",
+      "Integración de proveedores externos para habilitar autenticación mediante cuentas de Google y Facebook.",
     technologies: [
       "Laravel",
       "Google Authentication",
@@ -65,21 +65,17 @@ export default function LaravelContent({
       </div>
 
       <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
-        Utilizo Laravel para desarrollar aplicaciones backend,
-        estructurar lógica de negocio y gestionar información.
-        Mi experiencia incluye el desarrollo de TuPlan, una
-        plataforma enfocada en conectar el turismo y el comercio,
-        donde trabajé en la arquitectura y funcionalidades del sistema.
+        Utilizo Laravel para estructurar aplicaciones backend y lógica de negocio con PHP. Manejo el patrón MVC, rutas, autenticación, migraciones y acceso a datos con Eloquent ORM.
       </p>
 
       <div className="mt-9 border-t border-white/10 pt-7">
         <div className="mb-6 flex items-center justify-between gap-3">
           <h3 className="font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-200/70">
-            Selected projects
+            Capacidades técnicas
           </h3>
 
           <span className="font-mono text-[10px] text-fuchsia-300/70">
-            {String(projects.length).padStart(2, "0")} PROJECTS
+            {String(projects.length).padStart(2, "0")} ÁREAS
           </span>
         </div>
 

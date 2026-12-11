@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import AnimatedModel from "./AnimatedModel";
 import InteractiveModel from "./InteractiveModel";
+import MonitorPowerInteraction from "./MonitorPowerInteraction";
 import { navigationService } from "./NavigationService";
-import { sectionContent } from "./data/SectionContent";
+import { sectionContent, sectionInteractions } from "./data/SectionContent";
 import SelectAnimationController from "./SelectAnimationController";
 import type { ModelAnimationActions } from "./Model3D";
 import type { AnimationMixer, Group } from "three";
@@ -15,6 +16,9 @@ export default function SectionContentManager() {
   const [activeSection, setActiveSection] = useState<string | undefined>();
   const [hasActiveSelection, setHasActiveSelection] = useState(false);
   const [isClosingSelection, setIsClosingSelection] = useState(false);
+  const [completedInteractionAnimations, setCompletedInteractionAnimations] = useState<Set<string>>(
+    () => new Set(),
+  );
   const animationControllers = useRef(new Map<string, SelectAnimationController>());
   const activeSelection = useRef<{
     controller: SelectAnimationController;
@@ -35,6 +39,15 @@ export default function SectionContentManager() {
     } else {
       animationControllers.current.delete(modelId);
     }
+  }, []);
+
+  const markInteractionAnimationComplete = useCallback((modelKey: string) => {
+    setCompletedInteractionAnimations((completed) => {
+      if (completed.has(modelKey)) return completed;
+      const next = new Set(completed);
+      next.add(modelKey);
+      return next;
+    });
   }, []);
 
   const handleObjectSelect = useCallback((objectName: string) => {
@@ -98,38 +111,66 @@ export default function SectionContentManager() {
 
   return (
     <>
-      {visitedSections.map((sectionId) => (
-        <group key={sectionId}>
-          {(sectionContent[sectionId] ?? []).map((model) => {
-            const { interactionTargets, ...modelContent } = model;
-            const key = `${sectionId}:${model.id}`;
+      {visitedSections.map((sectionId) => {
+        const models = sectionContent[sectionId] ?? [];
+        const interactiveModelKeys = models
+          .filter((model) => model.interactionTargets?.length)
+          .map((model) => `${sectionId}:${model.id}`);
+        const allInteractionAnimationsComplete = interactiveModelKeys.every((key) =>
+          completedInteractionAnimations.has(key),
+        );
 
-            if (!interactionTargets?.length) {
+        return (
+          <group key={sectionId}>
+            {models.map((model) => {
+              const { interactionTargets, ...modelContent } = model;
+              const key = `${sectionId}:${model.id}`;
+
+              if (!interactionTargets?.length) {
+                return (
+                  <AnimatedModel
+                    key={key}
+                    {...modelContent}
+                    onAnimationResourcesReady={handleAnimationResourcesReady}
+                  />
+                );
+              }
+
               return (
-                <AnimatedModel
+                <InteractiveModel
                   key={key}
-                  {...modelContent}
-                  onAnimationResourcesReady={handleAnimationResourcesReady}
-                />
+                  targets={interactionTargets}
+                  enabled={
+                    activeSection === sectionId &&
+                    allInteractionAnimationsComplete &&
+                    !hasActiveSelection &&
+                    !isClosingSelection
+                  }
+                  onSelect={handleObjectSelect}
+                >
+                  <AnimatedModel
+                    {...modelContent}
+                    onComplete={() => markInteractionAnimationComplete(key)}
+                    onAnimationResourcesReady={handleAnimationResourcesReady}
+                  />
+                </InteractiveModel>
               );
-            }
+            })}
+            {sectionInteractions[sectionId]?.map((interaction) => {
+              if (interaction === "monitorPower") {
+                return (
+                  <MonitorPowerInteraction
+                    key={`${sectionId}:${interaction}`}
+                    enabled={activeSection === sectionId}
+                  />
+                );
+              }
 
-            return (
-              <InteractiveModel
-                key={key}
-                targets={interactionTargets}
-                enabled={activeSection === sectionId && !hasActiveSelection && !isClosingSelection}
-                onSelect={handleObjectSelect}
-              >
-                <AnimatedModel
-                  {...modelContent}
-                  onAnimationResourcesReady={handleAnimationResourcesReady}
-                />
-              </InteractiveModel>
-            );
-          })}
-        </group>
-      ))}
+              return null;
+            })}
+          </group>
+        );
+      })}
     </>
   );
 }

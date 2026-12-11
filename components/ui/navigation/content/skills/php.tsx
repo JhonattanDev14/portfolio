@@ -5,30 +5,30 @@ export default function PhpContent({ onClose }: { onClose: () => void }) {
   const projects = [
     {
       number: "01",
-      title: "TuPlan — Tourism & Commerce",
+      title: "Lógica de servidor",
       description:
-        "Desarrollo de una plataforma orientada al turismo y al comercio, implementando funcionalidades backend y una estructura de base de datos con más de 50 tablas.",
+        "Implementación de reglas de negocio y procesamiento de solicitudes en el lado del servidor con PHP.",
       technologies: ["PHP", "Laravel", "MySQL", "Eloquent ORM"],
     },
     {
       number: "02",
-      title: "School Technology Inventory",
+      title: "Procesamiento de datos",
       description:
-        "Desarrollo de la estructura de datos para administrar el inventario de equipos y elementos tecnológicos de una institución educativa.",
+        "Validación y transformación de datos antes de almacenarlos o utilizarlos en la aplicación.",
       technologies: ["PHP", "SQL", "Database Design"],
     },
     {
       number: "03",
-      title: "Retail Store Management",
+      title: "Integración con bases de datos",
       description:
-        "Desarrollo de un sistema para una tienda, trabajando con la lógica de gestión y el almacenamiento de información.",
+        "Acceso a datos relacionales mediante consultas y herramientas de persistencia del ecosistema PHP.",
       technologies: ["PHP", "SQL", "Database Management"],
     },
     {
       number: "04",
-      title: "Pharmacy Stock Inventory",
+      title: "Programación backend",
       description:
-        "Diseño de una base de datos para gestionar el inventario y controlar las existencias de productos de una farmacia.",
+        "Organización de lógica y responsabilidades del servidor para mantener el código estructurado y reutilizable.",
       technologies: ["PHP", "SQL", "Relational Modeling"],
     },
   ];
@@ -47,16 +47,13 @@ export default function PhpContent({ onClose }: { onClose: () => void }) {
         <div className="mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-300 shadow-[0_0_15px_rgba(236,72,153,0.5)]" />
 
         <p className="mt-8 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
-          Utilizo PHP para desarrollar la lógica del servidor, construir
-          funcionalidades backend y conectar aplicaciones con bases de datos.
-          He aplicado estos conocimientos principalmente en proyectos
-          desarrollados con Laravel.
-        </p>
+        Utilizo PHP para implementar lógica de servidor, procesar datos y conectar aplicaciones con bases de datos relacionales. Lo trabajo junto con Laravel para organizar funcionalidades backend.
+      </p>
       </div>
 
       <div className="border-t border-white/10 pt-6">
         <h3 className="mb-5 font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-200/70">
-          Proyectos desarrollados
+          Conocimientos de PHP
         </h3>
 
         <div className="space-y-6">
@@ -66,7 +63,7 @@ export default function PhpContent({ onClose }: { onClose: () => void }) {
               className="border-l border-fuchsia-400/40 pl-4"
             >
               <span className="font-mono text-[10px] text-fuchsia-300">
-                PROJECT / {project.number}
+                ÁREA / {project.number}
               </span>
 
               <h4 className="mt-2 text-lg font-bold text-white">

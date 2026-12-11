@@ -9,23 +9,23 @@ export default function TypeScriptContent({
   const projects = [
     {
       number: "01",
-      title: "Interactive 3D Portfolio",
+      title: "Tipado de componentes",
       description:
-        "Aplicación de TypeScript en una experiencia web con Next.js y React Three Fiber, definiendo propiedades, referencias, estados y estructuras para controlar escenas e interacciones 3D.",
+        "Definición de props, referencias y estados para describir componentes e interacciones en interfaces React.",
       technologies: ["TypeScript", "Next.js", "React Three Fiber"],
     },
     {
       number: "02",
-      title: "Rifast — Mobile Application",
+      title: "Modelado de datos",
       description:
-        "Uso de TypeScript en el desarrollo de una aplicación móvil con Expo y React Native, organizando componentes, navegación y estructuras de datos.",
+        "Uso de tipos e interfaces para representar datos y definir contratos entre componentes de React Native.",
       technologies: ["TypeScript", "React Native", "Expo"],
     },
     {
       number: "03",
-      title: "Web Applications",
+      title: "Tipado y mantenimiento",
       description:
-        "Implementación de tipos e interfaces en proyectos web para definir contratos entre componentes, organizar información y facilitar el mantenimiento del código.",
+        "Aplicación de tipos para hacer explícitas las estructuras de datos y detectar incompatibilidades durante el desarrollo.",
       technologies: ["TypeScript", "React", "Next.js"],
     },
   ];
@@ -44,15 +44,13 @@ export default function TypeScriptContent({
         <div className="mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-300 shadow-[0_0_15px_rgba(236,72,153,0.5)]" />
 
         <p className="mt-8 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
-          Utilizo TypeScript para desarrollar aplicaciones más estructuradas y
-          mantenibles, definiendo tipos e interfaces que permiten trabajar con
-          datos y componentes de forma más segura y consistente.
-        </p>
+        Utilizo TypeScript para definir tipos, interfaces y contratos de componentes. También aplico tipado a estados, referencias y estructuras de datos en aplicaciones React y React Native.
+      </p>
       </div>
 
       <div className="border-t border-white/10 pt-6">
         <h3 className="mb-5 font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-200/70">
-          Proyectos y experiencia
+          Prácticas de tipado
         </h3>
 
         <div className="space-y-6">
@@ -62,7 +60,7 @@ export default function TypeScriptContent({
               className="border-l border-fuchsia-400/40 pl-4"
             >
               <span className="font-mono text-[10px] text-fuchsia-300">
-                PROJECT / {project.number}
+                ÁREA / {project.number}
               </span>
 
               <h4 className="mt-2 text-lg font-bold text-white">

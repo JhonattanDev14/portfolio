@@ -44,15 +44,13 @@ export default function VSCodeContent({
         <div className="mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-300 shadow-[0_0_15px_rgba(236,72,153,0.5)]" />
 
         <p className="mt-8 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
-          Es mi entorno principal de desarrollo. Lo utilizo para escribir,
-          organizar y depurar código, integrando herramientas que se adaptan
-          a las necesidades de cada proyecto.
-        </p>
+        Es mi entorno principal para editar y navegar código. Utilizo la terminal integrada, herramientas de depuración, extensiones y la integración con Git para gestionar cambios.
+      </p>
       </div>
 
       <div className="border-t border-white/10 pt-6">
         <h3 className="mb-5 font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-200/70">
-          Workflows & Applications
+          Herramientas de desarrollo
         </h3>
 
         <div className="space-y-6">

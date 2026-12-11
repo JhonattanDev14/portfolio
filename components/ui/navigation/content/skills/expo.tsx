@@ -4,9 +4,9 @@ import SkillContent from "../SkillContent";
 const projects = [
   {
     number: "01",
-    title: "Rifast — Mobile Application",
+    title: "Interfaces y navegación móvil",
     description:
-      "Desarrollo de una aplicación móvil para la gestión de rifas. Implementé interfaces, formularios, navegación entre pantallas y funcionalidades para organizar y administrar rifas desde el dispositivo.",
+      "Construcción de interfaces y formularios en React Native, con navegación entre pantallas mediante Expo Router.",
     technologies: [
       "Expo",
       "React Native",
@@ -16,9 +16,9 @@ const projects = [
   },
   {
     number: "02",
-    title: "Local Data Management",
+    title: "Persistencia local",
     description:
-      "Implementación de almacenamiento local mediante SQLite para gestionar información de la aplicación, permitiendo trabajar con datos persistentes dentro del dispositivo.",
+      "Integración de SQLite para almacenar y consultar datos localmente desde una aplicación móvil.",
     technologies: [
       "SQLite",
       "React Native",
@@ -27,9 +27,9 @@ const projects = [
   },
   {
     number: "03",
-    title: "Google Authentication & Drive Integration",
+    title: "Servicios de plataforma",
     description:
-      "Trabajo con la integración de autenticación de Google y exploración de funcionalidades relacionadas con Google Drive para gestionar copias de seguridad de la información de la aplicación.",
+      "Integración de autenticación con Google y exploración de Google Drive para gestionar acceso y copias de seguridad.",
     technologies: [
       "Google Sign-In",
       "Google Drive API",
@@ -38,9 +38,9 @@ const projects = [
   },
   {
     number: "04",
-    title: "Android Build & Distribution",
+    title: "Compilación para Android",
     description:
-      "Configuración del proceso de compilación de la aplicación para Android utilizando EAS Build, generando paquetes APK para instalación y pruebas en dispositivos.",
+      "Configuración de EAS Build para generar paquetes Android instalables y realizar pruebas en dispositivos.",
     technologies: [
       "EAS Build",
       "Android",
@@ -75,21 +75,17 @@ export default function ExpoContent({
       </div>
 
       <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
-        Utilizo Expo y React Native para desarrollar aplicaciones móviles
-        con TypeScript, construyendo interfaces, sistemas de navegación
-        y funcionalidades que aprovechan las capacidades de los
-        dispositivos. Mi experiencia incluye el desarrollo de una
-        aplicación completa y su preparación para distribución en Android.
+        Utilizo Expo con React Native y TypeScript para construir interfaces móviles, formularios y navegación. También manejo persistencia local con SQLite y el flujo de compilación para Android mediante EAS Build.
       </p>
 
       <div className="mt-9 border-t border-white/10 pt-7">
         <div className="mb-6 flex items-center justify-between gap-3">
           <h3 className="font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-200/70">
-            Selected projects
+            Capacidades técnicas
           </h3>
 
           <span className="font-mono text-[10px] text-fuchsia-300/70">
-            {String(projects.length).padStart(2, "0")} PROJECTS
+            {String(projects.length).padStart(2, "0")} ÁREAS
           </span>
         </div>
 

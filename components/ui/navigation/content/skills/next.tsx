@@ -5,16 +5,16 @@ export default function NextJsContent({ onClose }: { onClose: () => void }) {
   const projects = [
     {
       number: "01",
-      title: "Clothing Store",
+      title: "Componentes y páginas",
       description:
-        "Desarrollo de una aplicación web para la venta de ropa, con una interfaz enfocada en la presentación de productos y la experiencia de compra.",
+        "Composición de interfaces con componentes React reutilizables y organización de páginas en Next.js.",
       technologies: ["Next.js", "React", "TypeScript"],
     },
     {
       number: "02",
-      title: "Vision D&A",
+      title: "Rutas y renderizado",
       description:
-        "Desarrollo de un sistema para gestionar el inventario y controlar el stock de lentes, facilitando la organización y administración de productos.",
+        "Configuración de rutas y construcción de vistas con las capacidades de renderizado de Next.js.",
       technologies: ["Next.js", "React", "TypeScript"],
     },
   ];
@@ -33,15 +33,13 @@ export default function NextJsContent({ onClose }: { onClose: () => void }) {
         <div className="mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-300 shadow-[0_0_15px_rgba(236,72,153,0.5)]" />
 
         <p className="mt-8 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
-          Lo utilizo para desarrollar aplicaciones web modernas, combinando
-          interfaces dinámicas, componentes reutilizables y una arquitectura
-          organizada sobre React.
-        </p>
+        Utilizo Next.js para desarrollar aplicaciones web con React y TypeScript. Organizo componentes, páginas y rutas, y trabajo con las opciones de renderizado y funcionalidades del framework según las necesidades de la aplicación.
+      </p>
       </div>
 
       <div className="border-t border-white/10 pt-6">
         <h3 className="mb-5 font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-200/70">
-          Proyectos desarrollados
+          Capacidades de desarrollo web
         </h3>
 
         <div className="space-y-6">
@@ -51,7 +49,7 @@ export default function NextJsContent({ onClose }: { onClose: () => void }) {
               className="border-l border-fuchsia-400/40 pl-4"
             >
               <span className="font-mono text-[10px] text-fuchsia-300">
-                PROJECT / {project.number}
+                ÁREA / {project.number}
               </span>
 
               <h4 className="mt-2 text-lg font-bold text-white">

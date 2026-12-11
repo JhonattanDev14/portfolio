@@ -4,9 +4,9 @@ import SkillContent from "../SkillContent";
 const projects = [
   {
     number: "01",
-    title: "TuPlan — Tourism & Commerce",
+    title: "Modelado relacional",
     description:
-      "Diseño y estructuración de una base de datos relacional de más de 50 tablas para una plataforma de turismo y comercio. Trabajé en la organización de entidades, relaciones y estructuras necesarias para gestionar la información de sus diferentes módulos.",
+      "Diseño de esquemas relacionales con entidades, claves y relaciones para organizar los datos.",
     technologies: [
       "MySQL",
       "SQL",
@@ -17,9 +17,9 @@ const projects = [
   },
   {
     number: "02",
-    title: "School Technology Inventory",
+    title: "Consultas y filtrado",
     description:
-      "Diseño de una base de datos para gestionar el inventario tecnológico de una institución educativa, organizando los equipos y sus registros para facilitar el control y consulta de los recursos.",
+      "Uso de SQL para consultar, filtrar y ordenar registros según criterios definidos.",
     technologies: [
       "MySQL",
       "SQL",
@@ -28,9 +28,9 @@ const projects = [
   },
   {
     number: "03",
-    title: "Retail Store Management",
+    title: "Integridad de datos",
     description:
-      "Desarrollo de la estructura de datos para un sistema de gestión de una tienda, organizando la información necesaria para administrar sus operaciones y mantener los registros del negocio.",
+      "Organización de datos relacionales y aplicación de restricciones para mantener consistencia entre registros.",
     technologies: [
       "MySQL",
       "SQL",
@@ -39,9 +39,9 @@ const projects = [
   },
   {
     number: "04",
-    title: "Pharmacy Stock Inventory",
+    title: "Persistencia y mantenimiento",
     description:
-      "Diseño de una base de datos para el control de inventario de una farmacia, estructurando la información de productos y existencias para facilitar su administración y seguimiento.",
+      "Gestión de datos persistentes mediante operaciones SQL y cambios de esquema con migraciones.",
     technologies: [
       "MySQL",
       "SQL",
@@ -76,21 +76,17 @@ export default function MysqlContent({
       </div>
 
       <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
-        Tengo experiencia diseñando y estructurando bases de datos
-        relacionales para diferentes tipos de aplicaciones y necesidades
-        de negocio. He trabajado con modelos de datos, relaciones entre
-        entidades, consultas SQL y persistencia de información,
-        utilizando MySQL y herramientas de integración como ORMs.
+        Trabajo con MySQL para diseñar esquemas relacionales, definir entidades y relaciones, y consultar datos con SQL. También manejo persistencia, integridad referencial y la integración con ORMs como Eloquent y Prisma.
       </p>
 
       <div className="mt-9 border-t border-white/10 pt-7">
         <div className="mb-6 flex items-center justify-between gap-3">
           <h3 className="font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-200/70">
-            Selected projects
+            Conocimientos de bases de datos
           </h3>
 
           <span className="font-mono text-[10px] text-fuchsia-300/70">
-            {String(projects.length).padStart(2, "0")} PROJECTS
+            {String(projects.length).padStart(2, "0")} ÁREAS
           </span>
         </div>
 
